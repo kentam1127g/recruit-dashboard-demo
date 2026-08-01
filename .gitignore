@@ -1,0 +1,31 @@
+.next
+out
+node_modules
+.env.local
+
+# ビルド成果物
+tsconfig.tsbuildinfo
+
+# ローカル専用の作業メモ（公開リポジトリに含めない）
+DEMO-DESIGN.md
+
+# 開発ツール
+.claude/
+.agents/
+.logs/
+skills-lock.json
+docs/admin-audit-report.md
+lib/services/pr-tags.test.ts
+
+# Notion エクスポートの生アーカイブ（古い要件のスナップショット。
+# 救出した確定版は docs/ に整理して別途コミットする）
+ExportBlock-*/
+
+# エディタ・ワークスペース
+*.code-workspace
+.vscode/
+.idea/
+
+# OS 生成ファイル
+.DS_Store
+Thumbs.db
