@@ -25,17 +25,6 @@
   （`.card` / `.btn` / `.th` / `.td` など）で管理画面全体のスタイルを統一
 - **インタラクト周り** - クリック（遷移）できる範囲の明示、行をクリックした際のインタラクト（黄色くハイライト）を追加し、行全体がクリッカブルではないことを示した。Shift,Ctrlで複数選択も可能（まとめて修正等の機能は未実装）
 
-## 動かし方
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-```
-
-静的エクスポート構成（`output: 'export'`）のため、`npm run build` で `out/` に完全な静的サイトが
-生成されます。GitHub Pages へは `.github/workflows/deploy.yml` により master への push で自動デプロイ
-されます（リポジトリ設定で Pages のソースを「GitHub Actions」にしてください）。
-
 ## スタック
 
 - Next.js (App Router) / React / TypeScript
