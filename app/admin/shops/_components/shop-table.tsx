@@ -90,14 +90,19 @@ function ContactHover({ children, label, value, href, copyValue }: {
     if (r) setPos({ top: r.top, left: r.left + r.width / 2 });
     setVisible(true);
   }
+  function hide() {
+    setVisible(false);
+    if (closeActiveContactHover === selfCloseRef.current) closeActiveContactHover = null;
+  }
+
   function scheduleHide() {
     hideTimerRef.current = window.setTimeout(() => {
-      setVisible(false);
-      if (closeActiveContactHover === selfCloseRef.current) closeActiveContactHover = null;
+      hide();
     }, 150);
   }
 
   const external = href.startsWith('http');
+  const triggerLabel = `${label}: ${value}`;
 
   return (
     <span
@@ -107,7 +112,18 @@ function ContactHover({ children, label, value, href, copyValue }: {
       onMouseLeave={scheduleHide}
       onClick={(e) => e.stopPropagation()}
     >
-      {children}
+      <a
+        href={href}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        aria-label={triggerLabel}
+        className="inline-flex rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
+        onFocus={show}
+        onBlur={scheduleHide}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
+      </a>
       {visible && createPortal(
         <span
           className="fixed z-[200] w-max max-w-[280px] break-all rounded bg-ink px-2.5 py-1.5 leading-snug text-white shadow-md"
@@ -275,7 +291,7 @@ export function ShopTable({ shops, sortCol, sortDir, onSort, onSelectShop, openS
                       href={detailHref}
                       onOpen={() => openShopDrawer(shop.id)}
                       active={shop.id === openShopId}
-                      className={`group/name inline-flex min-w-0 max-w-full items-center gap-1 text-left font-medium hover:underline ${shop.id === openShopId ? 'underline' : ''}`}
+                      className={`group/name inline-flex min-w-0 max-w-full items-center gap-1 rounded text-left font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 ${shop.id === openShopId ? 'underline' : ''}`}
                       title={shop.name}
                     >
                       <span className="truncate">{shop.name}</span>
@@ -310,25 +326,25 @@ export function ShopTable({ shops, sortCol, sortDir, onSort, onSelectShop, openS
                   <div className="flex items-center gap-2">
                     {shop.tel ? (
                       <ContactHover label="TEL" value={shop.tel} href={`tel:${shop.tel}`}>
-                        <Phone size={14} strokeWidth={1.5} className="text-amber-500" />
+                        <Phone size={14} strokeWidth={1.5} className="text-amber-500" aria-hidden="true" />
                       </ContactHover>
                     ) : (
-                      <Phone size={14} strokeWidth={1.5} className="text-ink/20" />
+                      <Phone size={14} strokeWidth={1.5} className="text-ink/20" aria-hidden="true" />
                     )}
                     {shop.notification_email ? (
                       <ContactHover label="メール" value={shop.notification_email} href={`mailto:${shop.notification_email}`}>
-                        <Globe size={14} strokeWidth={1.5} className="text-blue-500" />
+                        <Globe size={14} strokeWidth={1.5} className="text-blue-500" aria-hidden="true" />
                       </ContactHover>
                     ) : (
-                      <Globe size={14} strokeWidth={1.5} className="text-ink/20" />
+                      <Globe size={14} strokeWidth={1.5} className="text-ink/20" aria-hidden="true" />
                     )}
                     {/* LINE は線の着色でなく吹き出しを塗りつぶし（fill-current） */}
                     {shop.line_direct_url ? (
                       <ContactHover label="LINE" value={shop.line_direct_url} href={shop.line_direct_url}>
-                        <MessageCircle size={14} strokeWidth={1.5} className="fill-green-500 text-green-500" />
+                        <MessageCircle size={14} strokeWidth={1.5} className="fill-green-500 text-green-500" aria-hidden="true" />
                       </ContactHover>
                     ) : (
-                      <MessageCircle size={14} strokeWidth={1.5} className="fill-ink/20 text-ink/20" />
+                      <MessageCircle size={14} strokeWidth={1.5} className="fill-ink/20 text-ink/20" aria-hidden="true" />
                     )}
                   </div>
                 </td>

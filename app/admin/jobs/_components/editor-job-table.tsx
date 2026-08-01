@@ -192,7 +192,7 @@ export function EditorJobTable({ jobs, sortCol, sortDir, extraParams, onShopClic
                     href={`/admin/shops/${job.shopId}`}
                     onOpen={() => onShopClick(job.shopId)}
                     active={job.shopId === openShopId}
-                    className={`group/shop inline-flex min-w-0 max-w-full items-center gap-0.5 hover:text-ink hover:underline ${job.shopId === openShopId ? 'text-ink underline' : 'text-ink/60'}`}
+                    className={`group/shop inline-flex min-w-0 max-w-full items-center gap-0.5 rounded hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 ${job.shopId === openShopId ? 'text-ink underline' : 'text-ink/60'}`}
                   >
                     <span className="truncate">{job.shopName}</span>
                     <PanelRightOpen size={12} className={`shrink-0 ${job.shopId === openShopId ? 'text-ink' : 'opacity-0 group-hover/shop:opacity-100 text-ink/40'}`} />

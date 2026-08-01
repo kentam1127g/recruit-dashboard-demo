@@ -21,9 +21,9 @@ export const ADMIN_STATUS_OPTIONS = [
   {
     value:  'interviewed',
     label:  '面接済み',
-    bg:     'bg-purple-50',
-    text:   'text-purple-700',
-    border: 'border-purple-200',
+    bg:     'bg-cyan-50',
+    text:   'text-cyan-700',
+    border: 'border-cyan-200',
   },
   {
     value:  'hired',

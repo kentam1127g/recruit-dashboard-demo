@@ -177,7 +177,7 @@ function AreaForm({
   ];
 
   return (
-    <form action={handleSubmit} className="space-y-4 rounded border border-main-200 bg-white p-4">
+    <form action={handleSubmit} className="space-y-4 rounded border border-ink/10 bg-white p-4">
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="form-label">エリア名 *</label>
@@ -284,14 +284,14 @@ function AreaForm({
                 return (
                   <span
                     key={slug}
-                    className="inline-flex items-center gap-1 rounded-full border border-sub-main-200 bg-sub-main-100/60 py-0.5 pl-2.5 pr-1 text-2xs font-medium text-sub-main-400"
+                    className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-ink/[0.03] py-0.5 pl-2.5 pr-1 text-2xs font-medium text-ink/60"
                   >
                     {neighbor?.name ?? slug}
                     <button
                       type="button"
                       onClick={() => setNeighbors((prev) => prev.filter((s) => s !== slug))}
                       aria-label={`${neighbor?.name ?? slug}を隣接エリアから削除`}
-                      className="flex h-4 w-4 items-center justify-center rounded-full text-sub-main-400/70 hover:bg-sub-main-200 hover:text-sub-main-400"
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-ink/45 hover:bg-ink/10 hover:text-ink/70"
                     >
                       <X size={10} strokeWidth={2.5} />
                     </button>
@@ -317,7 +317,7 @@ function AreaForm({
                         key={candidate.id}
                         type="button"
                         onClick={() => setNeighbors((prev) => [...prev, candidate.slug])}
-                        className="rounded-full border border-ink/15 px-2.5 py-0.5 text-2xs text-ink/60 hover:border-sub-main-300 hover:bg-sub-main-100/60 hover:text-sub-main-400"
+                        className="rounded-full border border-ink/15 px-2.5 py-0.5 text-2xs text-ink/60 hover:border-ink/30 hover:bg-ink/[0.03] hover:text-ink"
                       >
                         ＋ {candidate.name}
                       </button>
@@ -355,8 +355,8 @@ function AreaForm({
       {/* admin のアクションボタンは右寄せ・主アクションを右端に */}
       <div className="flex items-center justify-end gap-2">
         {isPending && willRecalc && (
-          <span className="mr-auto flex items-center gap-1.5 text-2xs text-main-600">
-            <span className="h-3 w-3 animate-spin rounded-full border-2 border-main-300 border-t-main-600" />
+          <span className="mr-auto flex items-center gap-1.5 text-2xs text-ink/55">
+            <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink/15 border-t-ink/60" />
             店舗のエリア紐づきを再計算しています…
           </span>
         )}
@@ -479,8 +479,8 @@ export function AreaSettings({ allAreas, jobCountById }: Props) {
           <p className="text-2xs text-ink/50">エリアの作成・編集・論理削除（is_active=false）。</p>
           {toggleError && <p className="mt-0.5 text-2xs text-red-600">{toggleError}</p>}
           {isPending && (
-            <p className="mt-0.5 flex items-center gap-1.5 text-2xs text-main-600">
-              <span className="h-3 w-3 animate-spin rounded-full border-2 border-main-300 border-t-main-600" />
+            <p className="mt-0.5 flex items-center gap-1.5 text-2xs text-ink/55">
+              <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink/15 border-t-ink/60" />
               エリアを切り替え、店舗のエリア紐づきを再計算しています…
             </p>
           )}
@@ -621,7 +621,7 @@ export function AreaSettings({ allAreas, jobCountById }: Props) {
                           <span className="text-3xs text-emerald-700">CY×{area.city_match.length}</span>
                         )}
                         {area.station_match.length > 0 && (
-                          <span className="text-3xs text-sky-600">ST×{area.station_match.length}</span>
+                          <span className="text-3xs text-ink/55">ST×{area.station_match.length}</span>
                         )}
                         {area.town_match.length > 0 && (
                           <span className="text-3xs text-red-600">TW×{area.town_match.length}</span>
@@ -664,7 +664,7 @@ export function AreaSettings({ allAreas, jobCountById }: Props) {
                     </td>
                   </tr>
                   {isEditing && (
-                    <tr className="border-b border-main-100">
+                    <tr className="border-b border-ink/10">
                       <td colSpan={8} className="px-4 py-3">
                         <AreaForm
                           area={area}

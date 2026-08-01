@@ -22,7 +22,7 @@ type NavGroup = {
 // デモ4ページ + トップページのみ（存在しないページへのリンクは置かない）
 const SIDEBAR_GROUPS: NavGroup[] = [
   {
-    items: [{ href: '/', label: 'トップページ', isHome: true }],
+    items: [{ href: '/admin', label: 'トップページ', isHome: true }],
   },
   {
     label: '原稿管理',
@@ -68,8 +68,8 @@ export function AdminSidebar() {
             )}
             <div>
               {group.items.map(({ href, label, isHome }) => {
-                const isActive = href === '/'
-                  ? pathname === '/'
+                const isActive = href === '/admin'
+                  ? pathname === '/admin'
                   : pathname.startsWith(href);
 
                 if (isHome) {

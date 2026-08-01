@@ -70,14 +70,14 @@ export function ShopFavoriteStarCell({ shopId, favorited, onToggle }: {
       onClick={(e) => { e.stopPropagation(); onToggle(shopId); }}
       aria-pressed={favorited}
       aria-label={favorited ? 'お気に入りを解除' : 'お気に入りに追加'}
-      className="flex size-5 items-center justify-center"
+      className="flex size-5 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
     >
       <Star
         size={12}
         strokeWidth={2}
         className={favorited
           ? 'fill-amber-400 text-amber-400'
-          : 'text-ink/30 opacity-0 transition-opacity hover:text-amber-400 group-hover/row:opacity-100'}
+          : 'text-ink/30 opacity-0 transition-opacity hover:text-amber-400 group-hover/row:opacity-100 group-focus-within/row:opacity-100'}
       />
     </button>
   );

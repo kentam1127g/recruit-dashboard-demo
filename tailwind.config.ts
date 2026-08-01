@@ -13,15 +13,15 @@ const config: Config = {
       colors: {
         ink: '#1f2430',
         // ─── デザイントークン ─────────────────────────
-        // main（メイン）：#743DD4（パープル）
+        // main（メイン）：#0F766E（ティール）
         main: {
-          50:  '#f3effc',
-          100: '#e7dcfa',
-          200: '#cbb4f2',
-          300: '#ad88e8',
-          400: '#8f5ddf',
-          500: '#743DD4',
-          600: '#5a2cab',
+          50:  '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          300: '#5eead4',
+          400: '#2dd4bf',
+          500: '#0F766E',
+          600: '#115e59',
         },
         // sub-main（サブメイン）：#376DF0（ブルー）
         'sub-main': {
@@ -53,9 +53,9 @@ const config: Config = {
       },
       boxShadow: {
         // グラスモーフィズム用
-        glass: '0 4px 24px 0 rgba(116,61,212,0.08), 0 1px 4px 0 rgba(0,0,0,0.04)',
-        'glass-md': '0 8px 32px 0 rgba(116,61,212,0.12), 0 2px 8px 0 rgba(0,0,0,0.06)',
-        'glass-lg': '0 16px 48px 0 rgba(116,61,212,0.15), 0 4px 12px 0 rgba(0,0,0,0.08)',
+        glass: '0 4px 24px 0 rgba(15,118,110,0.08), 0 1px 4px 0 rgba(0,0,0,0.04)',
+        'glass-md': '0 8px 32px 0 rgba(15,118,110,0.12), 0 2px 8px 0 rgba(0,0,0,0.06)',
+        'glass-lg': '0 16px 48px 0 rgba(15,118,110,0.15), 0 4px 12px 0 rgba(0,0,0,0.08)',
       },
       fontFamily: {
         sans: ['"Hiragino Sans"', '"Noto Sans JP"', 'sans-serif'],
