@@ -5,6 +5,7 @@
 
 import { MOCK_SHOPS, type MockShop } from './shops';
 import { MOCK_JOBS, type MockJob } from './jobs';
+import { MOCK_NOTIFICATIONS, type MockNotification } from './notifications';
 import { MOCK_STAFF } from './staff';
 import { MOCK_VIEWER } from './viewer';
 import type { ShopMemo } from '@/lib/services/shop-memos';
@@ -78,6 +79,38 @@ export function toggleShopFavorite(shopId: string): boolean {
   }
   favoriteShopIds.add(shopId);
   return true;
+}
+
+// ── 通知（トップページのアクション通知欄。可変なのは既読フラグのみ） ──
+
+const notificationsById = new Map<string, MockNotification>(
+  MOCK_NOTIFICATIONS.map((n) => [n.id, structuredClone(n)]),
+);
+
+/** 新しい順（作成日時の降順）で全件返す */
+export function listNotifications(): MockNotification[] {
+  return [...notificationsById.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/** 既読にして更新後の行を返す。存在しない id は null */
+export function markNotificationRead(notificationId: string): MockNotification | null {
+  const current = notificationsById.get(notificationId);
+  if (!current) return null;
+  if (current.read) return current;
+  const next = { ...current, read: true };
+  notificationsById.set(notificationId, next);
+  return next;
+}
+
+/** 未読をすべて既読にして、既読化した件数を返す */
+export function markAllNotificationsRead(): number {
+  let updated = 0;
+  for (const [id, notification] of notificationsById) {
+    if (notification.read) continue;
+    notificationsById.set(id, { ...notification, read: true });
+    updated += 1;
+  }
+  return updated;
 }
 
 // ── 店舗メモ（追記式・新しい順） ─────────────────────────────────────

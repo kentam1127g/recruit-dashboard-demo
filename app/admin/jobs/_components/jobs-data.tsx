@@ -17,7 +17,7 @@ import { STATUS_PRIORITY, effectiveStatus } from './job-status';
 import { JobsTableWithDrawer } from './jobs-table-with-drawer';
 import { AdminFilterBar, type FilterDef } from './admin-filter-bar';
 import type { JobRowItem, SortCol, SortDir } from './editor-job-table';
-import { readFavoriteShopIds } from './favorite-shop-ids';
+import { readFavoriteShopIds } from '@/app/admin/_components/favorite-shop-ids';
 
 const SORT_COLS: SortCol[] = ['status', 'title', 'shop', 'updated_at', 'published_at', 'creator'];
 
